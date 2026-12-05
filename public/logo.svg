@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Pudú Games">
+  <polygon points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" fill="#12352c" stroke="#3ddc97" stroke-width="3"/>
+  <path d="M22 24 L18 12 M22 24 L14 20 M42 24 L46 12 M42 24 L50 20" stroke="#3ddc97" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M20 26 Q32 22 44 26 L40 44 Q32 52 24 44 Z" fill="#3ddc97"/>
+  <circle cx="27" cy="34" r="2.2" fill="#0b1f1a"/><circle cx="37" cy="34" r="2.2" fill="#0b1f1a"/>
+  <ellipse cx="32" cy="42" rx="3" ry="2" fill="#0b1f1a"/>
+</svg>

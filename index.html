@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Pudú Games: Pudú Arena, acción 5 contra 5 con partidas de 10 minutos para Chile, Perú y Argentina." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Pudú Games</title>
+  </head>
+  <body>
+    <div id="banner"></div>
+
+    <header class="nav">
+      <a class="brand" href="#inicio">
+        <img src="/logo.svg" alt="" width="36" height="36" />
+        <span id="brand-name">Pudú Games</span>
+      </a>
+      <nav aria-label="Principal">
+        <a href="#juego">El juego</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio">
+        <p class="eyebrow">Nuevo · Juego por equipos</p>
+        <h1><span id="hero-product">Pudú Arena</span></h1>
+        <p class="hero__tagline" id="hero-tagline"></p>
+        <p class="hero__text" id="hero-description"></p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#contacto">Quiero jugar</a>
+          <a class="btn btn--ghost" href="#juego">Conocer más</a>
+        </div>
+        <ul class="stats" aria-label="Datos clave">
+          <li><strong>5v5</strong><span>por equipo</span></li>
+          <li><strong>10 min</strong><span>por partida</span></li>
+          <li><strong>&lt; 80 ms</strong><span>de latencia</span></li>
+        </ul>
+      </section>
+
+      <section class="section" id="juego">
+        <h2>Propuesta de valor</h2>
+        <p class="section__lead">Un juego pensado para jugar seguido, en partidas cortas y justas.</p>
+        <div class="grid" id="features"></div>
+      </section>
+
+      <section class="section section--alt" id="servicios">
+        <div class="section__inner">
+          <h2>Servicios</h2>
+          <p class="section__lead">Lo que ofrece Pudú Games a sus jugadores.</p>
+          <div class="services" id="services"></div>
+        </div>
+      </section>
+
+      <section class="section" id="contacto">
+        <h2>Contacto</h2>
+        <p class="section__lead" id="contact-note"></p>
+        <div class="contact">
+          <p><span>Correo</span><a id="contact-email" href="#"></a></p>
+          <p><span>Ubicación</span><b id="contact-city"></b></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span id="footer-text"></span>
+      <span class="footer__version">Versión desplegada: <code id="app-version" data-testid="app-version">dev</code></span>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
