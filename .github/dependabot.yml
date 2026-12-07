@@ -1,0 +1,30 @@
+# Dependabot: abre PRs automáticos cuando hay versiones nuevas o parches de seguridad.
+# Los PRs pasan por el mismo CI y la misma protección de main que cualquier otro cambio.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+    groups:
+      desarrollo:
+        dependency-type: development
+    commit-message:
+      prefix: "build"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "ci"
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: "build"
