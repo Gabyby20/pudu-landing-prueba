@@ -13,12 +13,12 @@ Landing de **Pudú Games** (producto: *Pudú Arena*) para INFO8002 · Computaci�
 
 | Integrante | Usuario de GitHub | Parte |
 |---|---|---|
-| Gabriela Gonzalez | _por completar_ | _por completar_ |
-| Francisco Solís | [@Im-Fran](https://github.com/Im-Fran) | _por completar_ |
-| Catalina Beas | [@cbeas-bit](https://github.com/cbeas-bit) | _por completar_ |
-| Jesus Cornejo | _por completar_ | _por completar_ |
-| Emilio Arrué | _por completar_ | _por completar_ |
-| Tomas Rocha | _por completar_ | _por completar_ |
+| Gabriela Gonzalez | [@Gabyby20](https://github.com/Gabyby20) | Desarrollo inicial de la web y actualización de archivos y documentación. |
+| Francisco Solís | [@Im-Fran](https://github.com/Im-Fran) | Creación del repositorio, subida del zip con la web generada por Gabriela Gonzalez, CI/CD y configuración de seguridad del repositorio. |
+| Catalina Beas | [@cbeas-bit](https://github.com/cbeas-bit) | Docker: fijar versiones de imágenes, `HEALTHCHECK`, cabeceras de seguridad y gzip en nginx, endurecer compose. |
+| Jesus Cornejo | [@Ghostblack148](https://github.com/Ghostblack148) | Escaneo con Trivy, caché de Docker, Dependabot y pruebas nuevas. |
+| Emilio Arrué | [@milo4rruec](https://github.com/milo4rruec) | Guion de 10 min, plan B, relación con la Evaluación 1 y preguntas de defensa. |
+| Tomas Rocha | [@Trocha1290](https://github.com/Trocha1290) | Resumen del deploy, tag de versión, keep-warm para Render y runbook. Rama: `feature/cd-resumen-y-runbook`. |
 
 ## Cómo ejecutarla
 
