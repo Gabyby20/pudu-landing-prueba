@@ -1,18 +1,24 @@
 # Pudú Games · Landing
 
+[![CI](https://github.com/Im-Fran/pudu-landing/actions/workflows/ci.yml/badge.svg?event=pull_request)](https://github.com/Im-Fran/pudu-landing/actions/workflows/ci.yml)
+[![CD](https://github.com/Im-Fran/pudu-landing/actions/workflows/cd.yml/badge.svg?branch=main)](https://github.com/Im-Fran/pudu-landing/actions/workflows/cd.yml)
+
 Landing de **Pudú Games** (producto: *Pudú Arena*) para INFO8002 · Computación en la Nube (UTEM), Evaluación 2 "De la arquitectura a producción".
 
 - **Repositorio:** https://github.com/Im-Fran/pudu-landing
-- **Producción:** PENDIENTE (URL de Render)
+- **Producción:** https://pudu-landing.onrender.com (HTTPS, desplegada en Render; chequeo de salud en `/healthz`)
+- **Cómo colaborar:** ver [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Integrantes
 
-- Gabriela Gonzalez
-- Francisco Solís
-- Catalina Beas
-- Jesus Cornejo
-- Emilio Arrué
-- Tomas Rocha
+| Integrante | Usuario de GitHub | Parte |
+|---|---|---|
+| Gabriela Gonzalez | _por completar_ | _por completar_ |
+| Francisco Solís | [@Im-Fran](https://github.com/Im-Fran) | _por completar_ |
+| Catalina Beas | [@cbeas-bit](https://github.com/cbeas-bit) | _por completar_ |
+| Jesus Cornejo | _por completar_ | _por completar_ |
+| Emilio Arrué | _por completar_ | _por completar_ |
+| Tomas Rocha | _por completar_ | _por completar_ |
 
 ## Cómo ejecutarla
 
