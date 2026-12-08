@@ -1,18 +1,24 @@
 # Pudú Games · Landing
 
+[![CI](https://github.com/Im-Fran/pudu-landing/actions/workflows/ci.yml/badge.svg?event=pull_request)](https://github.com/Im-Fran/pudu-landing/actions/workflows/ci.yml)
+[![CD](https://github.com/Im-Fran/pudu-landing/actions/workflows/cd.yml/badge.svg?branch=main)](https://github.com/Im-Fran/pudu-landing/actions/workflows/cd.yml)
+
 Landing de **Pudú Games** (producto: *Pudú Arena*) para INFO8002 · Computación en la Nube (UTEM), Evaluación 2 "De la arquitectura a producción".
 
 - **Repositorio:** https://github.com/Im-Fran/pudu-landing
-- **Producción:** PENDIENTE (URL de Render)
+- **Producción:** https://pudu-landing.onrender.com (HTTPS, desplegada en Render; chequeo de salud en `/healthz`)
+- **Cómo colaborar:** ver [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Integrantes
 
-- Gabriela Gonzalez
-- Francisco Solís
-- Catalina Beas
-- Jesus Cornejo
-- Emilio Arrué
-- Tomas Rocha
+| Integrante | Usuario de GitHub | Parte |
+|---|---|---|
+| Gabriela Gonzalez | [@Gabyby20](https://github.com/Gabyby20) | Desarrollo inicial de la web y actualización de archivos y documentación. |
+| Francisco Solís | [@Im-Fran](https://github.com/Im-Fran) | Creación del repositorio, subida del zip con la web generada por Gabriela Gonzalez, CI/CD y configuración de seguridad del repositorio. |
+| Catalina Beas | [@cbeas-bit](https://github.com/cbeas-bit) | Docker: fijar versiones de imágenes, `HEALTHCHECK`, cabeceras de seguridad y gzip en nginx, endurecer compose. |
+| Jesus Cornejo | [@Ghostblack148](https://github.com/Ghostblack148) | Escaneo con Trivy, caché de Docker, Dependabot y pruebas nuevas. |
+| Emilio Arrué | [@milo4rruec](https://github.com/milo4rruec) | Guion de 10 min, plan B, relación con la Evaluación 1 y preguntas de defensa. |
+| Tomas Rocha | [@Trocha1290](https://github.com/Trocha1290) | Resumen del deploy, tag de versión, keep-warm para Render y runbook. Rama: `feature/cd-resumen-y-runbook`. |
 
 ## Cómo ejecutarla
 
