@@ -1,0 +1,23 @@
+name: Keep warm
+
+# El plan gratis de Render duerme el servicio tras 15 min sin tráfico.
+# Este ping cada 10 min lo mantiene despierto para la demo.
+# Se desactiva después de la demo: Actions → Keep warm → "..." → Disable workflow.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Ping a /healthz
+        env:
+          URL: ${{ vars.PRODUCTION_URL }}
+        run: |
+          test -n "$URL" || { echo "::error::Falta la variable PRODUCTION_URL"; exit 1; }
+          curl -fsS --retry 3 --retry-delay 5 --max-time 60 "${URL%/}/healthz"
