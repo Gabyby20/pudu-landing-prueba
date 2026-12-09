@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write # crear el tag de versión
   packages: write # publicar la imagen en GitHub Container Registry
 
 # Nunca dos despliegues a la vez.
@@ -74,6 +74,19 @@ jobs:
           done
           echo "::error::Producción no mostró la versión $VERSION a tiempo"
           exit 1
+
+      # Solo se llega aquí si la verificación pasó.
+      - name: Crear tag de versión
+        env:
+          TAG: v1.0.${{ github.run_number }}
+        run: |
+          if git ls-remote --exit-code --tags origin "$TAG" > /dev/null; then
+            echo "El tag $TAG ya existe (re-ejecución), no se crea de nuevo"
+          else
+            git tag "$TAG" "$GITHUB_SHA"
+            git push origin "$TAG"
+          fi
+          echo "Tag: \`$TAG\`" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Resumen del despliegue
         env:
