@@ -3,6 +3,7 @@ name: CI
 on:
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -13,6 +14,7 @@ concurrency:
   cancel-in-progress: true
 
 # Los nombres de los jobs son los checks requeridos en scripts/proteger-main.sh.
+# No renombrar lint, test, audit ni docker-build sin actualizar ese script.
 jobs:
   lint:
     runs-on: ubuntu-latest
@@ -55,9 +57,47 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
-      - run: docker build --build-arg APP_VERSION=${{ github.event.pull_request.head.sha }} -t pudu-landing:ci .
+      - uses: docker/setup-buildx-action@v4
+
+      # Mejora: caché de capas en GitHub Actions. Si package*.json no cambia,
+      # la capa de "npm ci" se reutiliza y el build baja de minutos a segundos.
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          load: true
+          push: false
+          tags: pudu-landing:ci
+          build-args: APP_VERSION=${{ github.event.pull_request.head.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
       # Prueba de humo: el contenedor levanta, responde /healthz y no corre como root.
       - run: |
           docker run -d --name landing -p 8080:8080 pudu-landing:ci
           curl -f --retry 10 --retry-delay 1 --retry-all-errors http://localhost:8080/healthz
           test "$(docker exec landing id -u)" != "0"
+
+  # Mejora (opcional del enunciado): escaneo de vulnerabilidades de la imagen.
+  # Está en modo reporte (exit-code 0) y NO es un check requerido de main, así
+  # que no bloquea merges. Para volverlo bloqueante: exit-code "1" y agregarlo
+  # a los checks de scripts/proteger-main.sh.
+  trivy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          load: true
+          push: false
+          tags: pudu-landing:scan
+          cache-from: type=gha
+      # Acción fijada por SHA (v0.36.0) para evitar que una etiqueta movida cambie el código.
+      - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
+        with:
+          image-ref: pudu-landing:scan
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "0"
