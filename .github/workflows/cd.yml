@@ -72,3 +72,22 @@ jobs:
           done
           echo "::error::Producción no mostró la versión $VERSION a tiempo"
           exit 1
+
+      - name: Resumen del despliegue
+        env:
+          URL: ${{ vars.PRODUCTION_URL }}
+          VERSION: ${{ steps.meta.outputs.version }}
+          IMAGE: ${{ steps.meta.outputs.image }}
+        run: |
+          {
+            echo "## Despliegue en producción"
+            echo ""
+            echo "| Campo | Valor |"
+            echo "|---|---|"
+            echo "| URL | $URL |"
+            echo "| Versión | \`$VERSION\` |"
+            echo "| Imagen | \`$IMAGE\` |"
+            echo "| Commit | \`$GITHUB_SHA\` |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          
